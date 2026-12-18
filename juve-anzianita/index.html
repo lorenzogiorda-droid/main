@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juventus 2026-27: da quanto sono in bianconero</title>
-<meta name="claude:search" content="Grafico a timeline della rosa della Juventus 2026-27 che mostra da quanti anni ogni giocatore è nel club. Ogni riga è un giocatore con i periodi passati alla Juve come barre colorate per reparto, prestiti esclusi, ordinabile per anzianità o reparto. Simile a un diagramma di Gantt dell'anzianità di squadra.">
+<meta name="claude:search" content="Grafico a timeline della rosa della Juventus 2026-27 che mostra da quanti anni ogni giocatore è nel club. Ogni riga è un giocatore con i periodi passati alla Juve come barre colorate per reparto, prestiti esclusi, ordinabile per anzianità o reparto. Include un confronto dell'anzianità mediana con le prime sette della Serie A. Simile a un diagramma di Gantt dell'anzianità di squadra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +81,22 @@ td.n{text-align:right}
 .note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
 .note a{color:var(--ink-2)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+.strip{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--grid)}
+.strip:last-child{border-bottom:0}
+.strip .tm{font-size:14px;font-weight:500}
+.strip .tm small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.strip .tr{height:32px}
+.dot{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--muted);opacity:.45;border:1px solid var(--surface)}
+.me .dot{background:var(--ink);opacity:.7}
+.med{position:absolute;top:3px;bottom:3px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink-2)}
+.me .med{background:var(--ink)}
+.strip .v{font-size:15px}
+.me .tm,.me .v{font-weight:700}
+.sax{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;height:22px;color:var(--muted);font-size:12px}
+.sax .tr{position:relative}
+.sax .lab{position:absolute;transform:translateX(-50%);top:3px}
+.legend .md{width:3px;height:14px;border-radius:2px;background:var(--ink-2);vertical-align:-3px}
+@media(max-width:720px){.strip,.sax{grid-template-columns:78px minmax(0,1fr) 58px;gap:8px}.strip .tm small{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -126,6 +142,27 @@ td.n{text-align:right}
     <p class="note">
       Come si calcola: anni dall'arrivo al 18 dicembre 2026, sommando i periodi in rosa e togliendo i prestiti ad altri club. Le date sono arrotondate al mese (arrivi estivi a luglio). Yildiz è contato dal suo arrivo nelle giovanili (2022, esordio in prima squadra 2023); Pinsoglio dal ritorno stabile del 2017 (cresciuto nel vivaio, poi in prestito per anni); Cambiaso dal 2023, dopo il prestito al Bologna.
       Rosa da <a href="https://www.tuttojuve.com/altre-notizie/rosa-juventus-2026-2027-803507">TuttoJuve (agg. 7 dic 2026)</a> e <a href="https://noibianconeri24.it/uncategorized/juventus-la-rosa-completa-aggiornata-al-3-settembre-2026/">NoiBianconeri24</a>; arrivi 2026 da juventus.com (<a href="https://www.juventus.com/it/news/articoli/ufficiale-jeff-ekhator-e-un-nuovo-giocatore-della-juventus">Ekhator</a>, <a href="https://www.juventus.com/it/news/articoli/ufficiale-jeremie-boga-nuovo-giocatore-della-juventus">Boga</a>, <a href="https://www.juventus.com/it/news/articoli/ufficiale-neto-e-un-giocatore-della-juventus">Neto</a>). Date degli anni precedenti da archivi di mercato.
+    </p>
+  </section>
+  <section class="card" style="margin-top:24px">
+    <div class="ch">
+      <div>
+        <h2 id="ctitle">Tra le prime 7, solo l'Inter ha una rosa più stabile della Juve</h2>
+        <p>Anni nel club per giocatore (asse 0-10); la barretta è la mediana. Stesso metodo per tutte: anni nel club, prestiti altrove esclusi.</p>
+      </div>
+    </div>
+    <div class="legend"><span><i class="md"></i>anzianità mediana</span><span><i style="background:var(--muted);border-radius:50%;opacity:.6"></i>un giocatore</span></div>
+    <div id="cmp"></div>
+    <div class="kpis" id="cmpk" style="margin-top:20px"></div>
+    <details>
+      <summary>Mostra come tabella</summary>
+      <table class="stack">
+        <thead><tr><th>Pos.</th><th>Squadra</th><th>Giocatori</th><th style="text-align:right">Mediana (anni)</th><th style="text-align:right">Da 3+ anni</th><th>Più longevo</th></tr></thead>
+        <tbody id="ctb"></tbody>
+      </table>
+    </details>
+    <p class="note">
+      Classifica al 14 dic 2026 dopo 15 giornate (<a href="https://it.wikipedia.org/wiki/Serie_A_2026-2027">Wikipedia</a>). Rose e date d'arrivo dalle pagine Wikipedia delle stagioni 2026-27 di ciascun club e dei singoli giocatori; Transfermarkt non era consultabile. Sono stime: circa un terzo delle date non è confermato da una pagina, i mesi sono arrotondati e i giovani della Primavera aggregati alla prima squadra contano dalla prima stagione in rosa (pesa soprattutto sulla Lazio, che ne ha molti). Esclusi i giocatori già ceduti o in prestito altrove ma ancora elencati in rosa. La mediana sposta poco anche se qualche data è sbagliata di qualche mese.
     </p>
   </section>
 </main>
@@ -243,6 +280,51 @@ $('chart').addEventListener('pointermove', e => { const r = e.target.closest('.r
 $('chart').addEventListener('pointerleave', () => tip.style.opacity = 0);
 $('chart').addEventListener('focusin', e => { const r = e.target.closest('.row'); if (r) { const b = r.getBoundingClientRect(); show(r, b.left + 40, b.bottom); } });
 $('chart').addEventListener('focusout', () => tip.style.opacity = 0);
+
+// ---- confronto prime 7 ----
+const T = [
+ ['Lazio',1,39,[['Leite',.46],['L. Pellegrini',3.8],['Doekhi',.46],['Rovella',3.38],['Dele-Bashiru',2.46],['Galassi',.46],['Pinamonti',.46],['Zaccagni',5.38],['Isaksen',3.38],['Noslin',1.96],['Floriani Mussolini',.46],['Frattesi',.46],['Tavares',2.38],['Belahyane',1.96],['Cancellieri',2.54],['Pedraza',.46],['Taylor',.96],['Provstgaard',1.46],['Przyborek',.96],['Lazzari',7.38],['Cataldi',10.0],['R. Bordon',.46],['Mandas',2.04],['Šutalo',.46],['Motta',.96],['Renzetti',.46],['Furlanetto',5.46],['Serra',.46],['Farcomeni',.46],['F. Bordon',.46],['Marušić',9.46],['Guðmundsson',.46]]],
+ ['Inter',2,34,[['J. Martínez',2.46],['Provedel',.46],['Di Gennaro',3.46],['Akanji',1.29],['Stones',.38],['Bastoni',7.46],['Bisseck',3.46],['Dimarco',6.5],['Carlos Augusto',3.38],['Pavard',2.55],['Spence',.38],['Barella',7.46],['Çalhanoğlu',5.46],['Zieliński',2.46],['Sučić',1.46],['Diouf',1.38],['Mkhitaryan',4.46],['C. Jones',.46],['Luis Henrique',1.46],['Stanković',.46],['Lautaro Martínez',8.46],['M. Thuram',3.46],['Bonny',1.46],['Esposito',1.46],['Lavelli',.46]]],
+ ['Milan',2,34,[['P. Terracciano',1.46],['Maignan',5.46],['Torriani',2.46],['Estupiñán',1.38],['De Winter',1.46],['Diawara',.46],['Tomori',5.96],['Pavlović',2.38],['Bartesaghi',3.38],['Gila',.46],['Vladimirov',2.46],['F. Terracciano',2.13],['Gabbia',7.96],['Loftus-Cheek',3.46],['Pulisic',3.46],['Rabiot',1.29],['Modrić',1.46],['Hutchinson',.38],['Chukwueze',2.54],['Moreira',.38],['Comotto',1.46],['Jashari',1.38],['Saelemaekers',5.04],['Cisse',.46],['Musah',2.54],['G. Ramos',.46],['Camarda',2.13]]],
+ ['Roma',4,33,[['Rensch',1.96],['Koulierakis',.38],['Cristante',8.46],['Ndicka',3.46],['Lo. Pellegrini',9.8],['Castro',.46],['Malen',.88],['de Roon',.38],['Koné',2.38],['Soulé',2.46],['Molina',.38],['Dybala',4.46],['Hermoso',1.89],['Mancini',7.46],['Balerdi',.38],['Vásquez',1.16],['Wesley',1.46],['Pisilli',3.63],['Di Nunzio',.46],['Arena',.46],['De Marzi',2.46],['Lulli',.46],['Mora',.38],['Ghilardi',1.38],['Gollini',1.96],['Svilar',4.46]]],
+ ['Como',5,32,[['Butez',1.96],['Kempf',2.38],['Valle',1.88],['Ramón',1.46],['Perrone',2.38],['Milla',.46],['Da Cunha',3.96],['Caqueret',1.96],['Douvikas',1.88],['Nico Paz',2.38],['Diao',1.96],['Ginelli',.46],['Dossena',2.0],['Ricci',.46],['Lahdo',.96],['Kaiki Bruno',.46],['J. Rodríguez',1.46],['Goldaniga',2.96],['Baturina',1.46],['Vigorito',4.46],['Yan Couto',.46],['Smolčić',1.88],['Liberali',.46],['Addai',1.46],['Cassano',.46],['Kambwala',.46],['Papaccioli',.46],['Kean',.46],['R. Sánchez',.46],['Chalobah',.46]]],
+ ['Frosinone',6,27,[['Cittadini',.46],['Calvani',.46],['Kone',1.46],['Amey',.46],['Ghedjemis',2.96],['Raimondo',.46],['Schmid',.46],['Bîrligea',.46],['Pisseri',1.29],['Calò',1.46],['Cichella',2.46],["K'vernadze",3.46],['Oyono',4.96],['Palmisani',2.46],['Zerbin',.46],['Akpoguma',.46],['Grillitsch',.46],['Monterisi',4.46],['El Azzouzi',.46],['Fini',.46],['Hasa',.46],['Terzić',.46],['Masini',.46],['Fayed',.46],['Bracaglia',2.46],['Bobček',.46],['Tchato',.46],['Desplanches',.46],['Gelli',3.56]]],
+ ['Juventus',7,24,P.map(p => [p.name.split(' ').slice(-1)[0], p.tot])]
+].map(([name,pos,pts,pl]) => {
+  const v = pl.map(x => x[1]).sort((a,b) => a-b), k = v.length;
+  const md = k % 2 ? v[(k-1)/2] : (v[k/2-1] + v[k/2]) / 2;
+  const top = [...pl].sort((a,b) => b[1]-a[1])[0];
+  return {name,pos,pts,pl,md,k,over3:pl.filter(x => x[1] >= 3).length,top};
+}).sort((a,b) => b.md - a.md);
+
+const XMAX = 10.5, px = x => (Math.min(x,XMAX)/XMAX*100).toFixed(2) + '%';
+const sax = `<div class="sax"><span></span><div class="tr">${[0,2,4,6,8,10].map(y => `<span class="lab" style="left:${px(y)}">${y}</span>`).join('')}</div><span></span></div>`;
+$('cmp').innerHTML = sax + T.map(t => `<div class="strip${t.name==='Juventus'?' me':''}" data-t="${t.name}">
+  <div class="tm">${t.name}<small>${t.pos}ª · ${t.pts} pt</small></div>
+  <div class="tr">${[0,2,4,6,8,10].map(y => `<span class="tick" style="left:${px(y)}"></span>`).join('')}${t.pl.map(([n,y]) => `<span class="dot" style="left:${px(y)}" data-n="${esc(n)}" data-y="${y}"></span>`).join('')}<span class="med" style="left:${px(t.md)}"></span></div>
+  <div class="v">${yrs(t.md)} <small>anni</small></div></div>`).join('');
+
+const juve = T.find(t => t.name === 'Juventus'), rank = T.indexOf(juve) + 1;
+const avgOthers = T.filter(t => t !== juve).reduce((s,t) => s + t.md, 0) / (T.length - 1);
+$('cmpk').innerHTML = [
+  ['Juve nel confronto', rank + 'ª su 7', 'per anzianità mediana'],
+  ['Le altre sei', yrs(avgOthers) + ' anni', 'media delle loro mediane'],
+  ['Da 3+ anni alla Juve', Math.round(juve.over3/juve.k*100) + '%', `${juve.over3} giocatori su ${juve.k}`]
+].map(([l,v,s]) => `<div class="kpi"><div class="eyebrow">${l}</div><b>${v}</b><span>${s}</span></div>`).join('');
+$('ctb').innerHTML = T.map(t => `<tr><td>${t.pos}ª</td><td>${t.name}</td><td>${t.k}</td><td class="n">${yrs(t.md)}</td><td class="n">${Math.round(t.over3/t.k*100)}%</td><td>${esc(t.top[0])} (${yrs(t.top[1])})</td></tr>`).join('');
+
+$('cmp').addEventListener('pointermove', e => {
+  const d = e.target.closest('.dot'), r = e.target.closest('.strip');
+  if (d) { tip.innerHTML = `<b>${d.dataset.n}</b><div>${yrs(+d.dataset.y)} anni · ${esc(r.dataset.t)}</div>`; }
+  else if (r) { const t = T.find(x => x.name === r.dataset.t); tip.innerHTML = `<b>${t.name} · mediana ${yrs(t.md)} anni</b><div>${t.k} giocatori, ${t.over3} da 3+ anni</div><div>Più longevo: ${esc(t.top[0])} (${yrs(t.top[1])})</div>`; }
+  else { tip.style.opacity = 0; return; }
+  tip.style.opacity = 1;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px';
+  tip.style.top = (e.clientY + 14 + h > innerHeight ? e.clientY - h - 10 : e.clientY + 14) + 'px';
+});
+$('cmp').addEventListener('pointerleave', () => tip.style.opacity = 0);
+
 }
 </script>
 </body>
