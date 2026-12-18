@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juventus 2026-27: da quanto sono in bianconero</title>
+<meta name="claude:search" content="Grafico a timeline della rosa della Juventus 2026-27 che mostra da quanti anni ogni giocatore è nel club. Ogni riga è un giocatore con i periodi passati alla Juve come barre colorate per reparto, prestiti esclusi, ordinabile per anzianità o reparto. Simile a un diagramma di Gantt dell'anzianità di squadra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:#f6f5f1;--surface:#fff;--surface-2:#f1f0ec;--ink:#121614;--ink-2:#4a524e;--muted:#6b726e;--line:#e6e4df;--grid:#eeede9;
+  --focus:#121614;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--r-card:14px;--r-ctl:10px;
+  --shadow:0 1px 2px rgb(0 0 0/.04),0 4px 16px rgb(0 0 0/.04);--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0e1110;--surface:#161a19;--surface-2:#1d2220;--ink:#eef1ef;--ink-2:#b9c1bd;--muted:#8f9994;--line:#262c2a;--grid:#202624;
+  --focus:#eef1ef;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#0e1110;--surface:#161a19;--surface-2:#1d2220;--ink:#eef1ef;--ink-2:#b9c1bd;--muted:#8f9994;--line:#262c2a;--grid:#202624;
+  --focus:#eef1ef;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--shadow:none}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font);font-variant-numeric:tabular-nums;overflow-x:clip}
+main{max-width:1200px;margin:0 auto;padding:24px}
+@media(max-width:720px){main{padding:16px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.mark{font-weight:700;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.stripes{width:22px;height:22px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,var(--surface) 4px 8px);border:1px solid var(--line)}
+.chip{font-size:12px;color:var(--ink-2);background:var(--surface-2);border-radius:999px;padding:4px 10px}
+.eyebrow{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:24px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hv{font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:6px 0 8px}
+@media(max-width:720px){.hv{font-size:34px}}
+.hs{font-size:16px;color:var(--ink-2);margin:0;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-weight:600;margin:2px 0}
+.kpi span{font-size:13px;color:var(--ink-2)}
+.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);padding:20px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card,:root:not([data-theme=light]) .kpi{border:1px solid var(--line)}}
+:root[data-theme=dark] .card,:root[data-theme=dark] .kpi{border:1px solid var(--line)}
+.ch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
+.ch h2{font-size:16px;font-weight:600;margin:0}
+.ch p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:var(--r-ctl);padding:3px}
+.seg button{font:500 13px var(--font);border:0;background:none;color:var(--ink-2);padding:0 14px;min-height:36px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .gap{width:18px;height:0;border-top:2px dotted var(--muted);border-radius:0;vertical-align:3px}
+.chart{--name:180px;--val:72px}
+@media(max-width:720px){.chart{--name:118px;--val:52px}}
+.row,.axis{display:grid;grid-template-columns:var(--name) minmax(0,1fr) var(--val);align-items:center;gap:10px}
+.row{min-height:30px;border-radius:6px}
+.row:hover{background:var(--surface-2)}
+.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.nm .sn{display:none}
+@media(max-width:720px){.nm .fn{display:none}.nm .sn{display:inline}.axis .o{display:none}.kpis{grid-template-columns:minmax(0,1fr)}.kpi{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.kpi b{font-size:20px}}
+.nm small{color:var(--muted);font-size:12px;display:inline-block;width:2.1em}
+.tr{position:relative;height:30px}
+.tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--grid)}
+.seg-b{position:absolute;top:8px;height:14px;border-radius:4px}
+.gapl{position:absolute;top:14px;border-top:2px dotted var(--muted);opacity:.7}
+.v{text-align:right;font-weight:600;font-size:13px}
+.v small{font-weight:400;color:var(--muted)}
+.axis{height:22px;color:var(--muted);font-size:12px}
+.axis .tr{height:22px}
+.axis .lab{position:absolute;transform:translateX(-50%);top:3px}
+.grp{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:12px 0 4px}
+.tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgb(0 0 0/.12);padding:10px 12px;font-size:13px;max-width:280px;opacity:0;transition:opacity .15s;z-index:9}
+.tip b{display:block;margin-bottom:4px}
+.tip div{color:var(--ink-2)}
+details{margin-top:16px}
+summary{cursor:pointer;font-size:13px;color:var(--ink-2);min-height:44px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted)}
+td.n{text-align:right}
+.note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
+.note a{color:var(--ink-2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="mark"><span class="stripes"></span>Juventus · rosa 2026-27</div>
+    <span class="chip">Dati al 18 dic 2026</span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Anzianità mediana in bianconero</div>
+      <div class="hv" id="hv">–</div>
+      <p class="hs" id="hs"></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="card">
+    <div class="ch">
+      <div>
+        <h2 id="ct">Pinsoglio è il veterano, otto giocatori sono arrivati quest'estate</h2>
+        <p>Periodi in rosa alla Juventus, prestiti altrove esclusi. Totale in anni a destra.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Ordina">
+        <button id="bTot" aria-pressed="true">Per anni</button>
+        <button id="bRole" aria-pressed="false">Per reparto</button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"></div>
+
+    <details>
+      <summary>Mostra come tabella</summary>
+      <table class="stack">
+        <thead><tr><th>N.</th><th>Giocatore</th><th>Reparto</th><th>Periodi alla Juve</th><th style="text-align:right">Anni</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </details>
+
+    <p class="note">
+      Come si calcola: anni dall'arrivo al 18 dicembre 2026, sommando i periodi in rosa e togliendo i prestiti ad altri club. Le date sono arrotondate al mese (arrivi estivi a luglio). Yildiz è contato dal suo arrivo nelle giovanili (2022, esordio in prima squadra 2023); Pinsoglio dal ritorno stabile del 2017 (cresciuto nel vivaio, poi in prestito per anni); Cambiaso dal 2023, dopo il prestito al Bologna.
+      Rosa da <a href="https://www.tuttojuve.com/altre-notizie/rosa-juventus-2026-2027-803507">TuttoJuve (agg. 7 dic 2026)</a> e <a href="https://noibianconeri24.it/uncategorized/juventus-la-rosa-completa-aggiornata-al-3-settembre-2026/">NoiBianconeri24</a>; arrivi 2026 da juventus.com (<a href="https://www.juventus.com/it/news/articoli/ufficiale-jeff-ekhator-e-un-nuovo-giocatore-della-juventus">Ekhator</a>, <a href="https://www.juventus.com/it/news/articoli/ufficiale-jeremie-boga-nuovo-giocatore-della-juventus">Boga</a>, <a href="https://www.juventus.com/it/news/articoli/ufficiale-neto-e-un-giocatore-della-juventus">Neto</a>). Date degli anni precedenti da archivi di mercato.
+    </p>
+  </section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+{
+const TODAY = 2026 + 11/12 + 17/365; // 18 dic 2026
+const START = 2015.25, END = 2027.1;
+const ROLES = {POR:['Portieri','--s1'],DIF:['Difensori','--s2'],CEN:['Centrocampisti','--s3'],ATT:['Attaccanti ed esterni','--s4']};
+const ORDER = ['POR','DIF','CEN','ATT'];
+const m = (y,mo) => y + (mo-1)/12;   // mese -> anno decimale
+const now = null;
+// [numero, nome, reparto, [[inizio, fine|null], ...], nota]
+const P = [
+ [1,'Kamil Grabara','POR',[[m(2026,7)]],'dal Wolfsburg, estate 2026'],
+ [23,'Carlo Pinsoglio','POR',[[m(2017,7)]],'vivaio Juve, in rosa stabilmente dal 2017'],
+ [25,'Guglielmo Vicario','POR',[[m(2026,7)]],'dal Tottenham, estate 2026'],
+ [33,'Neto','POR',[[m(2015,7),m(2017,7)],[m(2026,10)]],'già alla Juve 2015-17, tornato a settembre 2026'],
+ [2,'Zeki Çelik','DIF',[[m(2026,7)]],'estate 2026'],
+ [3,'Gleison Bremer','DIF',[[m(2022,7)]],'dal Torino, 2022'],
+ [4,'Federico Gatti','DIF',[[m(2022,7)]],'dal Frosinone, 2022'],
+ [6,'Lloyd Kelly','DIF',[[m(2025,2)]],'dal Newcastle, febbraio 2025'],
+ [15,'Pierre Kalulu','DIF',[[m(2024,8)]],'dal Milan, 2024'],
+ [20,'Andrea Cambiaso','DIF',[[m(2023,7)]],'acquistato nel 2022, in rosa dal 2023 dopo il prestito al Bologna'],
+ [24,'Daniele Rugani','DIF',[[m(2015,7),m(2020,9)],[m(2021,7),m(2024,8)],[m(2026,7)]],'prestiti a Rennes/Cagliari (2020-21), Ajax (2024-25), Fiorentina (2025-26)'],
+ [26,'Jhon Lucumí','DIF',[[m(2026,7)]],'dal Bologna, estate 2026'],
+ [32,'Juan Cabal','DIF',[[m(2024,7)]],'dal Verona, 2024'],
+ [5,'Manuel Locatelli','CEN',[[m(2021,8)]],'dal Sassuolo, 2021'],
+ [8,'Teun Koopmeiners','CEN',[[m(2024,8)]],"dall'Atalanta, 2024"],
+ [12,'Douglas Luiz','CEN',[[m(2024,7),m(2025,8)],[m(2026,7)]],'prestito al Nottingham Forest 2025-26'],
+ [19,'Khéphren Thuram','CEN',[[m(2024,7)]],'dal Nizza, 2024'],
+ [22,'Weston McKennie','CEN',[[m(2020,8),m(2023,1)],[m(2023,7)]],'prestito al Leeds, gen-giu 2023'],
+ [29,'Pape Matar Sarr','CEN',[[m(2026,7)]],'in prestito dal Tottenham, estate 2026'],
+ [7,'Francisco Conceição','ATT',[[m(2024,8)]],'dal Porto, 2024'],
+ [11,'Edon Zhegrova','ATT',[[m(2025,8)]],'dal Lille, 2025'],
+ [13,'Jérémie Boga','ATT',[[m(2026,2)]],'dal Nizza, febbraio 2026'],
+ [17,'Kerim Alajbegović','ATT',[[m(2026,7)]],'dal Leverkusen, estate 2026'],
+ [9,'Randal Kolo Muani','ATT',[[m(2025,2),m(2025,7)],[m(2026,7)]],'prestito gen-giu 2025, poi al Tottenham; definitivo dal 2026'],
+ [10,'Kenan Yildiz','ATT',[[m(2022,7)]],'dalle giovanili del Bayern, 2022'],
+ [14,'Arkadiusz Milik','ATT',[[m(2022,8)]],'dal Marsiglia, 2022'],
+ [18,'Jeff Ekhator','ATT',[[m(2026,7)]],'dal Genoa, luglio 2026'],
+ [27,'Nick Woltemade','ATT',[[m(2026,7)]],'in prestito dal Newcastle, estate 2026'],
+ [31,'Nicolás González','ATT',[[m(2024,8),m(2025,9)],[m(2026,7)]],"prestito all'Atlético Madrid 2025-26"]
+].map(([n,name,role,st,note]) => {
+  const stints = st.map(([a,b]) => [a, b ?? TODAY]);
+  const tot = stints.reduce((s,[a,b]) => s + (b-a), 0);
+  return {n,name,role,stints,note,tot,first:stints[0][0]};
+});
+
+const MON = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const fmtM = x => { const y = Math.floor(x + 1e-6), mo = Math.round((x - y)*12); return MON[Math.min(mo,11)] + ' ' + y; };
+const yrs = v => v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pos = x => ((x-START)/(END-START)*100).toFixed(3) + '%';
+const $ = id => document.getElementById(id);
+
+// hero
+const tots = P.map(p => p.tot).sort((a,b) => a-b);
+const med = tots[Math.floor(tots.length/2)];
+const under2 = P.filter(p => p.tot < 2).length;
+const newbies = P.filter(p => p.stints.at(-1)[0] >= 2026 && p.stints.length === 1).length;
+const over4 = P.filter(p => p.tot >= 4).length;
+$('hv').textContent = yrs(med) + ' anni';
+$('hs').textContent = `Su ${P.length} giocatori, ${under2} sono alla Juve da meno di due anni: è una rosa quasi tutta nuova attorno a un piccolo nucleo storico.`;
+const top = [...P].sort((a,b) => b.tot - a.tot)[0];
+$('kpis').innerHTML = [
+  ['Il più longevo', top.name.split(' ').at(-1), yrs(top.tot) + ' anni in rosa'],
+  ['Da 4+ anni', over4, 'il nucleo storico'],
+  ['Nuovi nel 2026', newbies, 'alla prima esperienza in bianconero']
+].map(([l,v,s]) => `<div class="kpi"><div class="eyebrow">${l}</div><b>${esc(v)}</b><span>${s}</span></div>`).join('');
+
+$('legend').innerHTML = ORDER.map(r => `<span><i style="background:var(${ROLES[r][1]})"></i>${ROLES[r][0]}</span>`).join('') +
+  `<span><i class="gap"></i>in prestito altrove</span>`;
+
+const years = []; for (let y = 2016; y <= 2026; y++) years.push(y);
+const ticks = years.map(y => `<span class="tick" style="left:${pos(y)}"></span>`).join('');
+const axis = `<div class="axis"><span></span><div class="tr">${years.filter(y => y%2===0).map(y => `<span class="lab${y%4?' o':''}" style="left:${pos(y)}">${y}</span>`).join('')}</div><span></span></div>`;
+
+const row = p => {
+  const c = `var(${ROLES[p.role][1]})`;
+  const segs = p.stints.map(([a,b]) => `<span class="seg-b" style="left:${pos(a)};width:calc(${pos(b)} - ${pos(a)});min-width:4px;background:${c}"></span>`).join('');
+  const gaps = p.stints.slice(1).map(([a],i) => { const b = p.stints[i][1]; return `<span class="gapl" style="left:${pos(b)};width:calc(${pos(a)} - ${pos(b)})"></span>`; }).join('');
+  return `<div class="row" tabindex="0" data-i="${P.indexOf(p)}"><div class="nm"><small>${p.n}</small><span class="fn">${esc(p.name)}</span><span class="sn">${esc(['Neto','Douglas Luiz'].includes(p.name)?p.name:p.name.split(' ').slice(p.name.startsWith('Pape')?2:1).join(' '))}</span></div><div class="tr">${ticks}${gaps}${segs}</div><div class="v">${yrs(p.tot)} <small>anni</small></div></div>`;
+};
+
+let mode = 'tot';
+const draw = () => {
+  const byTot = (a,b) => b.tot - a.tot || a.first - b.first;
+  let html = axis;
+  if (mode === 'tot') html += [...P].sort(byTot).map(row).join('');
+  else ORDER.forEach(r => { html += `<div class="grp">${ROLES[r][0]}</div>` + P.filter(p => p.role === r).sort(byTot).map(row).join(''); });
+  $('chart').innerHTML = html;
+  $('bTot').setAttribute('aria-pressed', mode === 'tot');
+  $('bRole').setAttribute('aria-pressed', mode === 'role');
+};
+$('bTot').addEventListener('click', () => { mode = 'tot'; draw(); });
+$('bRole').addEventListener('click', () => { mode = 'role'; draw(); });
+draw();
+
+const periods = p => p.stints.map(([a,b]) => fmtM(a) + ' – ' + (b === TODAY ? 'oggi' : fmtM(b))).join(', ');
+$('tb').innerHTML = [...P].sort((a,b) => b.tot - a.tot).map(p =>
+  `<tr><td>${p.n}</td><td>${esc(p.name)}</td><td>${ROLES[p.role][0]}</td><td>${esc(periods(p))}<br><span style="color:var(--muted)">${esc(p.note)}</span></td><td class="n">${yrs(p.tot)}</td></tr>`).join('');
+
+const tip = $('tip');
+const show = (el, x, y) => {
+  const p = P[+el.dataset.i];
+  tip.innerHTML = `<b>${esc(p.name)} · ${yrs(p.tot)} anni</b><div>${esc(periods(p))}</div><div style="margin-top:4px">${esc(p.note)}</div>`;
+  tip.style.opacity = 1;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(x + 14, innerWidth - w - 8) + 'px';
+  tip.style.top = (y + 14 + h > innerHeight ? y - h - 10 : y + 14) + 'px';
+};
+$('chart').addEventListener('pointermove', e => { const r = e.target.closest('.row'); r ? show(r, e.clientX, e.clientY) : tip.style.opacity = 0; });
+$('chart').addEventListener('pointerleave', () => tip.style.opacity = 0);
+$('chart').addEventListener('focusin', e => { const r = e.target.closest('.row'); if (r) { const b = r.getBoundingClientRect(); show(r, b.left + 40, b.bottom); } });
+$('chart').addEventListener('focusout', () => tip.style.opacity = 0);
+}
+</script>
+</body>
+</html>
